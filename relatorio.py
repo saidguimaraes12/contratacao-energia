@@ -2,9 +2,7 @@
 
 Uso:
     python relatorio.py
-Gera dois arquivos:
-    relatorio_completo.html  -> com as explicações (para estudo)
-    relatorio_professor.html -> só resultados e análises (para salvar em PDF)
+Gera o arquivo docs/index.html (publicado pelo GitHub Pages).
 """
 from pathlib import Path
 import markdown
@@ -19,7 +17,7 @@ from monte_carlo import gerar_cenarios, SEMENTE
 import graficos
 
 PASTA_EXPLICACAO = Path("explicacao")
-PASTA_ANALISE = Path("analise")
+ARQUIVO_SAIDA = Path("docs") / "index.html"
 CLASSE = {est: f"e{i}" for i, est in enumerate(ESTRATEGIAS, start=1)}  # e1, e2, e3
 
 
@@ -428,48 +426,31 @@ def montar_pagina(titulo, subtitulo, abas):
 </html>"""
 
 
-def explicacao(nome, marcacoes=None):
-    return ('<h3 class="explicacao-titulo">📘 Entendendo os resultados</h3>'
-            + ler_markdown(PASTA_EXPLICACAO, nome, marcacoes))
-
-
 def gerar():
     cenarios = gerar_cenarios()
     absorvido, consumidor = custos_por_cenario(cenarios)
     titulo = "Contratação de Energia de uma Distribuidora"
     subtitulo = f"Said Guimarães · Monte Carlo com {len(cenarios)} cenários (semente {SEMENTE})"
 
-    # ---------- versão completa (estudo)
     g = Graficos()
     marcacoes = {
         "grafico_demanda_vs_remanescentes": g.html(graficos.grafico_demanda_vs_remanescentes(), 340),
     }
     conceitos = pagina_conceitos(
         ["01_contexto.md", "02_leiloes.md", "03_sobra_e_falta.md", "05_var_cvar.md"], marcacoes)
-    abas_completo = [
-        ("conceitos", "📘 Conceitos", conceitos),
-        ("p1", "Parte 1 · Mix", conteudo_parte1(g) + explicacao("07_preco_mix.md")),
-        ("p2", "Parte 2 · Cenários", conteudo_parte2(g) + explicacao("04_resultados_parte2.md")),
+    abas = [
+        ("conceitos", "Conceitos", conceitos),
+        ("premissas", "Premissas", ler_markdown(PASTA_EXPLICACAO, "00_premissas.md")),
+        ("p1", "Parte 1 · Mix", conteudo_parte1(g)
+         + ler_markdown(PASTA_EXPLICACAO, "07_preco_mix.md")),
+        ("p2", "Parte 2 · Cenários", conteudo_parte2(g)
+         + ler_markdown(PASTA_EXPLICACAO, "04_resultados_parte2.md")),
         ("p3", "Parte 3 · Monte Carlo", conteudo_parte3(g, absorvido, consumidor)
-         + explicacao("06_resultados_parte3.md",
-                      {"grafico_custos_ordenados": '<p class="nota">(gráfico no início desta aba)</p>'})),
+         + ler_markdown(PASTA_EXPLICACAO, "06_resultados_parte3.md")),
     ]
-    Path("relatorio_completo.html").write_text(
-        montar_pagina(titulo, subtitulo, abas_completo), encoding="utf-8")
-
-    # ---------- versão do professor (sem teoria)
-    g = Graficos()
-    abas_prof = [
-        ("premissas", "Premissas", ler_markdown(PASTA_ANALISE, "00_premissas.md")),
-        ("p1", "Parte 1 · Mix", conteudo_parte1(g) + ler_markdown(PASTA_ANALISE, "01_parte1.md")),
-        ("p2", "Parte 2 · Cenários", conteudo_parte2(g) + ler_markdown(PASTA_ANALISE, "02_parte2.md")),
-        ("p3", "Parte 3 · Monte Carlo", conteudo_parte3(g, absorvido, consumidor)
-         + ler_markdown(PASTA_ANALISE, "03_parte3.md")),
-    ]
-    Path("relatorio_professor.html").write_text(
-        montar_pagina(titulo, subtitulo, abas_prof), encoding="utf-8")
-
-    print("Gerados: relatorio_completo.html e relatorio_professor.html")
+    ARQUIVO_SAIDA.parent.mkdir(exist_ok=True)
+    ARQUIVO_SAIDA.write_text(montar_pagina(titulo, subtitulo, abas), encoding="utf-8")
+    print(f"Gerado: {ARQUIVO_SAIDA}")
 
 
 if __name__ == "__main__":

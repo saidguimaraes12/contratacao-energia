@@ -1,55 +1,51 @@
-# Resultados da Parte 2 (cenários determinísticos)
+# Análise dos resultados – Parte 2
 
-## Totais dos 5 anos
+## Leitura das tabelas detalhadas
 
-| Cenário   | Estratégia   | Absorvido pela distribuidora | Pago pelo consumidor |
-|-----------|--------------|------------------------------|----------------------|
-| Cenário 1 | Estratégia 1 | R$ 1.402.557,86              | R$ 564.875.729,41    |
-| Cenário 1 | Estratégia 2 | R$ 2.248.766,11              | R$ 566.550.932,99    |
-| Cenário 1 | Estratégia 3 | R$ 1.271.310,07              | R$ 565.964.094,81    |
-| Cenário 2 | Estratégia 1 | R$ 1.749.687,97              | R$ 551.708.934,98    |
-| Cenário 2 | Estratégia 2 | R$ 2.656.363,00              | R$ 553.290.142,01    |
-| Cenário 2 | Estratégia 3 | **R$ −1.184.531,45** (lucro) | R$ 553.916.817,25    |
+| Coluna                      | Significado                                                              |
+|-----------------------------|--------------------------------------------------------------------------|
+| Nível (%)                   | Volume contratado ÷ demanda. Abaixo de 100%: subcontratação; acima de 105%: sobrecontratação além do limite |
+| Não repasse contratual      | Parcela dos contratos A-0 e A-3 acima dos limites de repasse             |
+| Sobrecontratação            | Resultado do excedente acima de 105% (positivo = perda; negativo = ganho) |
+| Subcontratação              | Diferença não repassada do déficit somada à penalidade                   |
+| Prejuízo da distribuidora   | Soma das três colunas anteriores                                         |
+| Pago pelos consumidores     | Contratos + compra/venda no curto prazo + penalidade − prejuízo da distribuidora |
 
-Absorvido **negativo** = a distribuidora **ganhou** dinheiro.
+## Perspectiva da distribuidora
 
-## Como ler a saída do `parte2.py`
+**Estratégia 3** apresentou o menor prejuízo nos dois cenários, chegando a um
+**ganho de R$ 1,18 milhão** no Cenário 2. Por ser a estratégia mais
+sobrecontratada (até 120% da demanda no ano 3 do Cenário 2), ela vende
+grandes excedentes no mercado de curto prazo. No Cenário 2, o PLD elevado
+nos anos 3 a 5 tornou essas vendas lucrativas. No Cenário 1, mesmo com a
+penalidade por subcontratação no ano 1 (R$ 723 mil), a estratégia ainda
+terminou com o menor prejuízo total.
 
-| Coluna             | Significado                                                        |
-|--------------------|--------------------------------------------------------------------|
-| `nivel_%`          | Contratado ÷ demanda. Abaixo de 100 = falta; acima de 105 = sobra demais |
-| `nao_repasse`      | Perda por A-0 e A-3 acima dos limites de repasse                   |
-| `sobrecontratacao` | Resultado da sobra acima de 105% (positivo = perda, negativo = ganho) |
-| `subcontratacao`   | Perda por falta: diferença não repassada + multa                   |
-| `absorvido`        | Soma das três colunas anteriores (sai do bolso da distribuidora)   |
-| `consumidor`       | Contratos + compra/venda no PLD + multa − absorvido                |
+**Estratégia 2** apresentou o maior prejuízo nos dois cenários. A causa
+principal é o **custo de não repasse contratual**, que soma cerca de
+**R$ 2,19 milhões** no período, resultado da compra de volumes expressivos
+de A-0 em anos de preço acima do VR (15 MWm a R$ 104,00 no ano 4) e de A-3
+do ano 1 acima do limite de 2%. Como esse custo não depende do PLD nem da
+demanda, ele ocorre em **qualquer cenário**.
 
-## O que os números contam
+**Estratégia 1** ficou em posição intermediária, com prejuízo de
+R$ 1,40 milhão no Cenário 1 e R$ 1,75 milhão no Cenário 2.
 
-### 1. O consumidor quase não muda entre as estratégias
+## Perspectiva dos consumidores
 
-No Cenário 1, a diferença entre a mais barata e a mais cara é de cerca de
-**R$ 1,7 milhão em R$ 565 milhões (0,3%)**. O que pesa para o consumidor é o
-**cenário**: no Cenário 2 ele paga uns **R$ 13 milhões a menos**.
-O consumidor é mais afetado pelo **mundo** do que pela **estratégia**.
+**Estratégia 1** resultou no menor pagamento nos dois cenários. Contudo, a
+diferença entre as estratégias é pequena: cerca de **R$ 1,7 milhão em
+R$ 565 milhões (0,3%)** no Cenário 1, e R$ 2,2 milhões (0,4%) no Cenário 2.
 
-### 2. A Estratégia 2 perde para si mesma
+O fator mais relevante para os consumidores é o **cenário**: com a demanda e
+o PLD do Cenário 2, o pagamento é cerca de **R$ 13 milhões menor** do que no
+Cenário 1, para qualquer estratégia.
 
-A coluna `nao_repasse` dela chega a **R$ 754 mil no ano 5**: compra muito A-0
-em anos caros (15 MWm a R$ 104 no ano 4) e A-3 do ano 1 acima do limite de 2%.
-Essa perda acontece **em qualquer cenário**, porque não depende de PLD nem de demanda.
+## Conclusão parcial
 
-### 3. A Estratégia 3 é uma aposta
-
-É a mais sobrecontratada (chega a **120%** no ano 3):
-
-- **Cenário 1:** toma a multa de falta no ano 1 (R$ 723 mil), mas ainda termina
-  com o menor custo absorvido.
-- **Cenário 2:** vende a sobra com PLD alto e **lucra R$ 1,18 milhão**.
-
-Mas ela ganhou **porque o PLD ajudou**. Se o PLD tivesse vindo baixo nos anos
-de muita sobra, teria perdido muito. Com só 2 cenários não dá para saber se
-foi sorte ou estratégia boa.
-
-**→ Por isso existe a Parte 3 (Monte Carlo):** testar 100 cenários e olhar
-o **risco** (VaR e CVaR), não só um resultado.
+Nos cenários analisados, a Estratégia 3 é a mais vantajosa para a
+distribuidora e a Estratégia 1, para os consumidores. Entretanto, o bom
+desempenho da Estratégia 3 depende do comportamento do PLD: em um cenário com
+PLD baixo nos anos de maior sobrecontratação, o resultado poderia se
+inverter. Com apenas dois cenários, não é possível avaliar esse **risco**.
+Essa avaliação é o objetivo da Parte 3.

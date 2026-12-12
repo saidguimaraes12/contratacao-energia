@@ -1,46 +1,41 @@
-# Parte 1: Preço mix
+# Análise dos resultados – Parte 1
 
-**Preço mix** = custo total dos contratos vigentes ÷ energia contratada no ano
-(média ponderada pelo volume). Inclui os remanescentes e as compras novas.
+O **preço mix** é o custo médio ponderado de todos os contratos vigentes em
+cada ano (remanescentes e novas aquisições), dividido pela energia contratada.
+A média do período também é ponderada pelo volume, ou seja, anos com maior
+energia contratada têm peso maior.
 
-## Resultados (R$/MWh)
+## Fatores que explicam os resultados
 
-| Ano | Estratégia 1 | Estratégia 2 | Estratégia 3 |
-|-----|--------------|--------------|--------------|
-| 0   | 102,00       | 102,11       | 102,00       |
-| 1   | 110,26       | **110,21**   | 110,39       |
-| 2   | 100,03       | 100,00       | **99,59**    |
-| 3   | 104,63       | 104,04       | **103,23**   |
-| 4   | 99,57        | 99,36        | **98,65**    |
-| 5   | **86,77**    | 91,09        | 91,25        |
-| **Média ponderada (anos 0–5)** | **100,38** ✅ | 100,98 | 100,50 |
+- **Anos 0 e 1:** os valores são praticamente iguais nas três estratégias,
+  pois são dominados pelos contratos remanescentes, de preço elevado
+  (R$ 112/MWh no ano 1). As novas aquisições ainda têm pouco peso.
+- **Anos 2 a 4:** a **Estratégia 3** apresenta o menor mix, em função da
+  aquisição de 25 MWm no A-3 do ano 0, a R$ 98/MWh.
+- **Ano 5:** a **Estratégia 1** atinge o menor mix do período
+  (R$ 86,77/MWh), por concentrar volumes nos leilões de menor preço:
+  18 MWm no **A-5 a R$ 74/MWh** e 15 MWm no **A-1 do ano 4 a R$ 54/MWh**. Já
+  a Estratégia 2 adquire volumes de **A-0 a R$ 104/MWh** nos anos 4 e 5, o que
+  eleva o seu mix.
 
-Média ponderada = custo total ÷ energia total do período (ano com mais
-energia pesa mais).
+## Limitação do indicador
 
-## O que explica os resultados
+O preço mix expressa o custo **por MWh**, mas não considera **quanto** foi
+contratado em relação à demanda. A Estratégia 3, por exemplo, tem mix baixo
+nos anos 3 e 4, mas contrata até 127 MWm para uma demanda próxima de 108 MWm.
+O excedente é liquidado ao PLD, com resultado incerto. Por isso, o mix não é
+suficiente para avaliar as estratégias, e a análise é complementada nas
+Partes 2 e 3.
 
-- **Anos 0 e 1:** quase iguais nas três. Quem manda são os remanescentes
-  (caros, R$ 112 no ano 1); as compras novas ainda são pequenas.
-- **Anos 2 a 4:** Estratégia 3 tem o mix mais baixo, porque compra muito A-3
-  barato no ano 0 (25 MWm a R$ 98).
-- **Ano 5:** Estratégia 1 dispara (R$ 86,77) aproveitando as pechinchas:
-  18 MWm de **A-5 a R$ 74** e 15 MWm de **A-1 a R$ 54**. Já a Estratégia 2
-  compra **A-0 a R$ 104** nos anos 4 e 5, o que levanta o mix dela.
+## Qual estratégia é mais vantajosa
 
-## Pegadinha: mix baixo ≠ gastar menos
-
-O mix é o preço **por MWh**, não diz **quantos** MWh foram comprados.
-A Estratégia 3 tem mix baixo nos anos 3–4, mas compra **127 MWm** para uma
-demanda de ~108: paga barato por energia que **não precisava**, e essa sobra
-é vendida ao PLD. A resposta completa só aparece nas Partes 2 e 3.
-
-## Para quem é vantajoso?
-
-- **Consumidor:** o mix é **diretamente** o que ele paga por MWh contratado.
-  → **Estratégia 1** é a mais vantajosa no período (principalmente pelo ano 5).
-  Bate com a Parte 3, onde ela também foi a mais barata para o consumidor.
-- **Distribuidora:** o mix é repassado, então não sai do bolso dela. Mas
-  importa **indiretamente**: na sobrecontratação, o excesso é comprado ao mix
-  e vendido ao PLD, então mix mais baixo = menos perda na sobra.
-  → **Estratégia 3** se beneficia nos anos 2–4, justamente quando mais sobra.
+- **Consumidores:** o mix corresponde diretamente ao custo de energia
+  repassado na tarifa. A **Estratégia 1** apresenta a menor média ponderada
+  no período (R$ 100,38/MWh) e, portanto, é a mais vantajosa. Esse resultado
+  é confirmado na Parte 3, em que ela também tem o menor pagamento médio dos
+  consumidores.
+- **Distribuidora:** como o mix é repassado, ele não afeta diretamente o
+  resultado da empresa. Seu efeito é indireto: na sobrecontratação acima de
+  105%, o excedente é valorado ao mix e liquidado ao PLD, de modo que um mix
+  menor reduz as perdas nesses casos. Sob esse aspecto, a **Estratégia 3** se
+  beneficia nos anos 2 a 4, justamente os de maior sobrecontratação.

@@ -1,67 +1,61 @@
-# Resultados da Parte 3 (100 cenários de Monte Carlo)
+# Análise dos resultados – Parte 3
 
-## Custo não repassado (distribuidora), total dos 5 anos
+## Leitura do gráfico
 
-| Medida (R$ milhões) | Estratégia 1 | Estratégia 2 | Estratégia 3 |
-|---------------------|--------------|--------------|--------------|
-| Média               | 2,84         | 2,83         | **2,19** ✅  |
-| Desvio padrão       | 3,09         | **2,68** ✅  | 4,72         |
-| VaR 5%              | 7,94         | **6,96** ✅  | 10,10        |
-| CVaR 5%             | 10,48        | **7,78** ✅  | 12,45        |
-| Melhor caso         | −3,04        | −5,84        | **−11,27**   |
-| Pior caso           | 11,87        | **8,52** ✅  | 13,47        |
+Cada curva apresenta os 100 prejuízos de uma estratégia, ordenados do menor
+para o maior. A região à esquerda corresponde aos cenários favoráveis
+(valores negativos indicam ganho da distribuidora) e a faixa cinza à direita,
+aos 5% piores cenários. A **inclinação** da curva reflete a dispersão dos
+resultados: quanto mais inclinada, menos previsível é a estratégia.
 
-Valores negativos = a distribuidora **ganhou** dinheiro naquele cenário.
+## Perspectiva da distribuidora
 
-{{grafico_custos_ordenados}}
+**Estratégia 3** apresenta o **menor prejuízo esperado** (R$ 2,19 milhões),
+mas também o **maior risco** em todas as medidas: desvio padrão de
+R$ 4,72 milhões, VaR de R$ 10,10 milhões e CVaR de R$ 12,45 milhões. Por ser a
+mais sobrecontratada, seu resultado depende fortemente do PLD: varia de um
+ganho de R$ 11,27 milhões a um prejuízo de R$ 13,47 milhões.
 
-## Como ler o gráfico
+**Estratégia 2** tem valor esperado praticamente igual ao da Estratégia 1
+(R$ 2,83 milhões), mas o **menor risco** em todas as medidas: VaR de
+R$ 6,96 milhões, CVaR de R$ 7,78 milhões e pior caso de R$ 8,52 milhões.
+Embora carregue um custo fixo de não repasse contratual, sua carteira é a
+menos exposta às variações de PLD e demanda.
 
-- Cada linha = os 100 custos de uma estratégia, do menor para o maior.
-- **Esquerda:** cenários bons (abaixo de zero = ganho).
-- **Direita (faixa cinza):** os 5% piores.
-- **Losango** = VaR | **Tracejado** = CVaR.
-- A **inclinação** mostra o risco: linha "torta" = resultado imprevisível;
-  linha plana = resultado previsível.
+**Estratégia 1** é **dominada** pela Estratégia 2 do ponto de vista da
+distribuidora: apresenta valor esperado ligeiramente maior e risco maior em
+todas as medidas.
 
-## O que os números contam
+Os resultados confirmam a ressalva da Parte 2: o bom desempenho da
+Estratégia 3 nos dois cenários determinísticos não refletia um baixo risco.
 
-### Estratégia 3: a aposta
-- **Menor média** (R$ 2,19 mi), mas **pior risco** em todos os critérios.
-- É a mais sobrecontratada: quando o PLD vem alto, vende a sobra caro e lucra
-  até R$ 11 mi; quando vem baixo, perde até R$ 13 mi.
-- Só vale para um gestor **neutro ao risco**, que olha só a média.
+## Perspectiva dos consumidores
 
-### Estratégia 2: a mais segura
-- Média praticamente igual à da Estratégia 1, mas **menor VaR, CVaR e pior caso**.
-- Mesmo carregando o custo fixo de não repasse (A-0 caros e A-3 acima de 2%),
-  é a mais **previsível**.
-- Melhor escolha para um gestor **avesso ao risco**.
+| Pagamento médio (anos 0 a 5) | Estratégia 1 | Estratégia 2 | Estratégia 3 |
+|------------------------------|--------------|--------------|--------------|
+| R$ milhões                   | **565,37**   | 567,26       | 565,89       |
 
-### Estratégia 1: dominada
-- Para a distribuidora, perde para a Estratégia 2 em **todos** os critérios
-  (média um pouco maior e risco maior). Não há motivo para escolhê-la
-  olhando só o lado da distribuidora.
-
-## E o consumidor?
-
-| Pagamento médio (5 anos) | Estratégia 1 | Estratégia 2 | Estratégia 3 |
-|--------------------------|--------------|--------------|--------------|
-| R$ milhões               | **565,37** ✅ | 567,26      | 565,89       |
-
-- A diferença entre as estratégias é de **~R$ 1,9 mi em ~R$ 566 mi (~0,3%)**.
-- Curiosamente, a Estratégia 1, pior para a distribuidora, é a **mais barata
-  para o consumidor** em média, e a Estratégia 2, a mais segura para a
-  distribuidora, é a **mais cara** para o consumidor.
-- **Conflito de interesses:** o que protege a distribuidora não é
-  necessariamente o que barateia a tarifa.
+A **Estratégia 1** resulta no menor pagamento médio, em linha com seu menor
+preço mix (Parte 1). A diferença entre as estratégias é de cerca de
+R$ 1,9 milhão (0,3%). Nota-se um **conflito de interesses**: a estratégia de
+menor risco para a distribuidora (Estratégia 2) é a de maior custo médio para
+os consumidores.
 
 ## Conclusão
 
-Assim como no exemplo resolvido do professor, **a escolha depende do critério**:
+| Critério                                | Melhor estratégia |
+|-----------------------------------------|-------------------|
+| Menor prejuízo esperado da distribuidora | Estratégia 3      |
+| Menor risco da distribuidora (VaR, CVaR, pior caso) | Estratégia 2 |
+| Menor pagamento médio dos consumidores   | Estratégia 1      |
 
-| Critério                         | Melhor        |
-|----------------------------------|---------------|
-| Menor custo esperado (média)     | Estratégia 3  |
-| Menor risco (VaR, CVaR, pior caso) | Estratégia 2 |
-| Menor pagamento médio do consumidor | Estratégia 1 |
+A escolha da distribuidora depende da sua atitude diante do risco. Trocar a
+Estratégia 3 pela Estratégia 2 aumenta o prejuízo esperado em cerca de
+**R$ 0,64 milhão**, mas reduz o CVaR em cerca de **R$ 4,67 milhões**.
+Considerando que perdas extremas afetam diretamente o resultado da empresa,
+que não pode repassá-las, a **Estratégia 2** é a recomendada para uma
+distribuidora avessa ao risco. A Estratégia 3 só se justificaria para um
+decisor neutro ao risco.
+
+Para os consumidores, a **Estratégia 1** é a mais vantajosa, embora a
+diferença entre as estratégias seja pequena diante do valor total pago.
