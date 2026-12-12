@@ -54,15 +54,71 @@ def grafico_custos_ordenados(absorvido):
         yaxis_title="Custo absorvido nos 5 anos (R$ milhões)",
         template="plotly_white", hovermode="closest",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
-        margin=dict(t=90, b=110),
+        margin=dict(t=90),
         annotations=[dict(
             x=0, y=-0.18, xref="paper", yref="paper", showarrow=False,
             xanchor="left", font=dict(size=11, color="#666666"),
-            text="Faixa cinza = 5% piores   ◆ = VaR 5% (posição 95)   "
-                 "- - = CVaR 5% (média das posições 96 a 100)   "
+            text="Faixa cinza = 5% piores   ◆ = VaR 5% (posição 95)   - - = CVaR 5% (média das posições 96 a 100)   "
                  "Valores negativos = ganho da distribuidora",
         )],
     )
+    fig.update_layout(margin=dict(b=110))
+    return fig
+
+
+def grafico_demanda_vs_remanescentes():
+    """Demanda do Cenário 1 contra os contratos remanescentes (o 'buraco' a contratar)."""
+    from dados import ANOS, REMANESCENTES, CENARIOS
+    rotulos = [f"Ano {a}" for a in ANOS]
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=rotulos, y=CENARIOS["Cenário 1"]["demanda"],
+                         name="Demanda (Cenário 1)", marker_color="#257de0",
+                         hovertemplate="%{y:.2f} MWm<extra>Demanda</extra>"))
+    fig.add_trace(go.Bar(x=rotulos, y=[REMANESCENTES[a]["volume"] for a in ANOS],
+                         name="Contratos remanescentes", marker_color="#f47230",
+                         hovertemplate="%{y:.0f} MWm<extra>Remanescentes</extra>"))
+    fig.update_layout(title="Demanda vs. contratos remanescentes",
+                      yaxis_title="MWm", barmode="group", bargap=0.3, bargroupgap=0.08,
+                      template="plotly_white",
+                      legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
+    return fig
+
+
+def grafico_mix():
+    """Preço mix de cada estratégia ao longo dos anos."""
+    from dados import ANOS
+    from calculos import carteira_por_ano
+    fig = go.Figure()
+    for est in ESTRATEGIAS:
+        mix = carteira_por_ano(est)["preco_mix"]
+        fig.add_trace(go.Scatter(x=[f"Ano {a}" for a in ANOS], y=mix, name=est,
+                                 mode="lines+markers", line=dict(color=CORES[est], width=2),
+                                 marker=dict(size=8),
+                                 hovertemplate="R$ %{y:.2f}/MWh<extra>" + est + "</extra>"))
+    fig.add_hline(y=100, line_dash="dot", line_color="#666666",
+                  annotation_text="VR = R$ 100", annotation_position="bottom right")
+    fig.update_layout(title="Preço mix por ano", yaxis_title="R$/MWh",
+                      template="plotly_white", hovermode="x unified",
+                      legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
+    return fig
+
+
+def grafico_absorvido_por_ano(nome_cenario):
+    """Custo absorvido pela distribuidora em cada ano, por estratégia, num cenário dado."""
+    from dados import ANOS, CENARIOS
+    from parte2 import avaliar
+    dados_cen = CENARIOS[nome_cenario]
+    fig = go.Figure()
+    for est in ESTRATEGIAS:
+        r = avaliar(est, dados_cen["demanda"], dados_cen["pld"])
+        fig.add_trace(go.Bar(x=[f"Ano {a}" for a in ANOS], y=r["absorvido"] / 1e3,
+                             name=est, marker_color=CORES[est],
+                             hovertemplate="R$ %{y:,.1f} mil<extra>" + est + "</extra>"))
+    fig.add_hline(y=0, line_color="#666666", line_width=1)
+    fig.update_layout(title=f"Custo absorvido pela distribuidora por ano – {nome_cenario}",
+                      yaxis_title="R$ mil (negativo = ganho)", barmode="group",
+                      bargap=0.25, bargroupgap=0.08, template="plotly_white",
+                      legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
     return fig
 
 
