@@ -49,9 +49,9 @@ def grafico_custos_ordenados(absorvido):
 
     fig.add_hline(y=0, line_color="#666666", line_width=1)
     fig.update_layout(
-        title="Custo não repassado em ordem crescente (100 cenários)",
+        title="Prejuízo da distribuidora em ordem crescente (100 cenários)",
         xaxis_title="Posição do cenário (do menor para o maior custo)",
-        yaxis_title="Custo absorvido nos 5 anos (R$ milhões)",
+        yaxis_title="Prejuízo nos 5 anos (R$ milhões)",
         template="plotly_white", hovermode="closest",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
         margin=dict(t=90),
@@ -115,7 +115,7 @@ def grafico_absorvido_por_ano(nome_cenario):
                              name=est, marker_color=CORES[est],
                              hovertemplate="R$ %{y:,.1f} mil<extra>" + est + "</extra>"))
     fig.add_hline(y=0, line_color="#666666", line_width=1)
-    fig.update_layout(title=f"Custo absorvido pela distribuidora por ano – {nome_cenario}",
+    fig.update_layout(title=f"Prejuízo da distribuidora por ano – {nome_cenario}",
                       yaxis_title="R$ mil (negativo = ganho)", barmode="group",
                       bargap=0.25, bargroupgap=0.08, template="plotly_white",
                       legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
