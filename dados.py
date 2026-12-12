@@ -2,6 +2,7 @@
 
 ANOS = [0, 1, 2, 3, 4, 5]
 VR = 100.0  # Valor de Referência (R$/MWh), constante
+HORAS_ANO = 8760  # 1 MWm durante um ano = 8.760 MWh
 
 # Demanda histórica (MWm), usada no limite de repasse do A-3
 DEMANDA_HISTORICA = {-2: 99.0, -1: 97.0, 0: 100.0}
