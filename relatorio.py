@@ -8,6 +8,7 @@ Gera dois arquivos:
 """
 from pathlib import Path
 import markdown
+from markdown.extensions.toc import slugify_unicode
 import pandas as pd
 
 from dados import ANOS, ESTRATEGIAS, CENARIOS
@@ -105,6 +106,28 @@ def ler_markdown(pasta, nome, marcacoes=None):
         html = html.replace(f"<p>{{{{{chave}}}}}</p>", conteudo)
         html = html.replace(f"{{{{{chave}}}}}", conteudo)
     return f'<div class="texto">{html}</div>'
+
+
+def pagina_conceitos(nomes, marcacoes):
+    """Aba de conceitos: índice fixo à esquerda + textos à direita."""
+    cartoes, indice = "", ""
+    for n, nome in enumerate(nomes, start=1):
+        caminho = PASTA_EXPLICACAO / nome
+        if not caminho.exists():
+            cartoes += f'<p class="aviso">Arquivo <code>{caminho}</code> ainda não existe.</p>'
+            continue
+        md = markdown.Markdown(extensions=["tables", "toc"], extension_configs={"toc": {
+            "slugify": lambda texto, sep, n=n: f"c{n}-" + slugify_unicode(texto, sep)}})
+        html = md.convert(caminho.read_text(encoding="utf-8"))
+        for chave, conteudo in marcacoes.items():
+            html = html.replace(f"<p>{{{{{chave}}}}}</p>", conteudo).replace(f"{{{{{chave}}}}}", conteudo)
+        cartoes += f'<div class="texto">{html}</div>'
+        for h1 in md.toc_tokens:
+            indice += f'<a class="i1" href="#{h1["id"]}"><span>{n}</span>{h1["name"]}</a>'
+            for h2 in h1["children"]:
+                indice += f'<a class="i2" href="#{h2["id"]}">{h2["name"]}</a>'
+    return (f'<div class="conceitos"><aside class="indice"><div class="indice-titulo">Nesta aba</div>'
+            f'{indice}</aside><div>{cartoes}</div></div>')
 
 
 # ================================================================ Parte 1
@@ -314,7 +337,7 @@ th { font-weight: 600; color: var(--suave); font-size: .8rem; vertical-align: bo
 th:first-child, td:first-child { text-align: left; }
 tbody tr:hover { background: #f8fafc; }
 tbody tr:last-child td { border-bottom: none; }
-.texto table { width: auto; margin: 12px 0 18px; border: 1px solid var(--borda); border-radius: 8px; }
+.texto table { margin: 12px 0 18px; border: 1px solid var(--borda); border-radius: 8px; }
 .texto th { background: #f4f6f9; text-align: left; }
 .texto td { text-align: left; white-space: normal; }
 .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
@@ -331,6 +354,22 @@ summary:hover { background: #f8fafc; border-radius: 10px; }
 .texto h1 { font-size: 1.3rem; margin-top: 0; color: #102a43; }
 .texto h2 { font-size: 1.1rem; margin-top: 26px; }
 .texto h3 { font-size: 1rem; margin-top: 20px; }
+.conceitos { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+.indice { position: sticky; top: 175px; background: var(--cartao); border: 1px solid var(--borda);
+          border-radius: 10px; padding: 14px 10px; max-height: calc(100vh - 195px); overflow-y: auto; }
+.indice-titulo { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave);
+                 padding: 0 10px 8px; }
+.indice a { display: block; text-decoration: none; color: var(--texto); border-radius: 6px; }
+.indice a:hover { background: #eef3fb; color: var(--azul); }
+.indice a.i1 { font-weight: 600; font-size: .9rem; padding: 7px 10px; margin-top: 4px; }
+.indice a.i1 span { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #102a43;
+                    color: #fff; font-size: .72rem; align-items: center; justify-content: center; margin-right: 8px; }
+.indice a.i2 { font-size: .84rem; color: var(--suave); padding: 4px 10px 4px 38px; }
+.texto h1, .texto h2, .texto h3 { scroll-margin-top: 180px; }
+.texto h2 { padding-top: 14px; border-top: 1px solid var(--borda); }
+.texto h1 + h2, .texto h1 + p + h2 { border-top: none; }
+.texto table { width: 100%; }
+@media (max-width: 900px) { .conceitos { grid-template-columns: 1fr; } .indice { position: static; max-height: none; } }
 .explicacao-titulo { margin: 34px 0 12px; font-size: 1.1rem; color: #102a43; }
 .aviso { background: #fff8e6; border: 1px solid #f5d48a; padding: 10px 14px; border-radius: 8px; }
 code { background: #eef1f4; padding: 1px 6px; border-radius: 4px; }
@@ -344,7 +383,8 @@ code { background: #eef1f4; padding: 1px 6px; border-radius: 4px; }
   section.aba { display: block !important; page-break-before: always; }
   section.aba:first-of-type { page-break-before: auto; }
   .bloco, .kpi, .texto, details { border-color: #ccc; break-inside: avoid; }
-  .grade, .grade-2-1 { grid-template-columns: 1fr; }
+  .grade, .grade-2-1, .conceitos { grid-template-columns: 1fr; }
+  .indice { display: none; }
   summary { list-style: none; }
 }
 """
@@ -404,8 +444,8 @@ def gerar():
     marcacoes = {
         "grafico_demanda_vs_remanescentes": g.html(graficos.grafico_demanda_vs_remanescentes(), 340),
     }
-    conceitos = "".join(ler_markdown(PASTA_EXPLICACAO, n, marcacoes) for n in
-                        ["01_contexto.md", "02_leiloes.md", "03_sobra_e_falta.md", "05_var_cvar.md"])
+    conceitos = pagina_conceitos(
+        ["01_contexto.md", "02_leiloes.md", "03_sobra_e_falta.md", "05_var_cvar.md"], marcacoes)
     abas_completo = [
         ("conceitos", "📘 Conceitos", conceitos),
         ("p1", "Parte 1 · Mix", conteudo_parte1(g) + explicacao("07_preco_mix.md")),
