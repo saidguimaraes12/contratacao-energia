@@ -384,7 +384,16 @@ code { background: #eef1f4; padding: 1px 6px; border-radius: 4px; }
   .grade, .grade-2-1, .conceitos { grid-template-columns: 1fr; }
   .indice { display: none; }
   summary { list-style: none; }
+  .tabela-wrap { overflow: visible; }
+  table { font-size: 7.5pt; }
+  th, td { padding: 4px 5px; }
+  details table th, details table td { white-space: normal; font-size: 6.5pt; padding: 3px 3px; }
+  .grafico { break-inside: avoid; }
+  .kpis { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .kpi { padding: 8px 10px; } .kpi-valor { font-size: 1.1rem; }
+  h3.sub { break-after: avoid; }
 }
+@page { size: A4; margin: 14mm 12mm; }
 """
 
 JS = """
@@ -397,7 +406,16 @@ function abrirAba(id) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
 document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () =>
   window.dispatchEvent(new Event('resize'))));
-window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+// Impressão/PDF: abre os detalhes e ajusta os gráficos à largura da folha A4
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details').forEach(d => d.open = true);
+  document.querySelectorAll('.js-plotly-plot').forEach(el => Plotly.relayout(el, {width: 680}));
+});
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('.js-plotly-plot').forEach(el => {
+    el.layout.width = undefined; Plotly.relayout(el, {autosize: true});
+  });
+});
 abrirAba(document.querySelector('nav button').dataset.aba);
 """
 
